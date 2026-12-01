@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH -J mpi-hello
+#SBATCH -N 2
+#SBATCH -n 2
+#SBATCH --exclusive
+#SBATCH -t 00:10:00
+#SBATCH -o %x.%j.out
+
+echo "Início: $(date)"
+echo "Job:    $SLURM_JOB_ID"
+echo "Nós:    $SLURM_JOB_NODELIST"
+
+mpirun -np 2 /caminho/lad-go-mpi/bin/01-hello
+
+echo "Fim:    $(date)"
